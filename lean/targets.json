@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-202306-0BC1-AlphaTriangleBinomialDecomposition",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that there is an array of rational numbers $\\beta_{z,y}$, indexed by nonnegative integers $z,y$, such that for every pair of nonnegative integers $m,z$,\n$$\n\\alpha_{m,z}=\\sum_{y=0}^{\\lfloor z/2\\rfloor}\\binom{m}{z-y}\\beta_{z,y}.\n$$\nwhere $\\binom{m}{k}=0$ for $k>m$. The same array must satisfy\n$$\n\\beta_{0,0}=1,\\qquad\n\\beta_{2y,y}=0\\ \\text{for }y>0,\\qquad\n\\beta_{z,y}=0\\ \\text{for }y>\\lfloor z/2\\rfloor.\n$$",
+          "title": "Govindarajan’s binomial decomposition conjecture for the alpha triangle",
+          "value": "The conjecture identifies which coefficients can occur when each column of the normalized Ferrers diagram counts is expanded in the binomial basis."
+        },
+        "zh": {
+          "statement": "证明存在一个以非负整数 $z,y$ 为指标的有理数阵列 $\\beta_{z,y}$，使得对每一对非负整数 $m,z$ 都有\n$$\n\\alpha_{m,z}=\\sum_{y=0}^{\\lfloor z/2\\rfloor}\\binom{m}{z-y}\\beta_{z,y}.\n$$\n其中当 $k>m$ 时取 $\\binom{m}{k}=0$。该阵列还须满足\n$$\n\\beta_{0,0}=1,\\qquad\n\\beta_{2y,y}=0\\quad(y>0),\\qquad\n\\beta_{z,y}=0\\quad(y>\\lfloor z/2\\rfloor).\n$$",
+          "title": "Govindarajan 关于阿尔法三角形二项分解的猜想",
+          "value": "该猜想确定 Ferrers 图归一化计数的系数三角形逐列作二项基展开时，哪些系数可能非零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Suresh Govindarajan"
+        ],
+        "locator": "Section Three, subsection One, Conjecture Three dot Two and Equation Three dot Two, printed page seventeen, PDF page eighteen.",
+        "path": "README.md",
+        "prior_credit": "Suresh Govindarajan proposed the full decomposition in the March 2012 preprint. He credits Wouter Meeussen with the separate first-column identity in the following conjecture. TrureTuring formalized that identity and the counting formulas for the normalized row polynomials.",
+        "revision": "587f451e764bd46bf2d56d0820533d42a3379e8c",
+        "sha256": "7c91c3dad838751a4283606618906a7c266e76c56d1f2a07bed30f00dc8e30a7"
+      },
+      "state": "preparing",
+      "target_digest": "100da77c6b2c3ffa61b2d2d784627798d70f725bc6c65b463cc3a2a178bd11ea"
+    }
+  }
 }
