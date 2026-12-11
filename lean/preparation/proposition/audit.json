@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty extension is unique for additional point count zero. With zero axes the empty extension is the only possible extension.",
+      "clause": "labelled-ideal-count",
+      "conclusion": "Adjoining the standard points gives a labelled finite coordinatewise lower ideal. Removing those points recovers the counted finite set of the specified size.",
+      "definitions": "A multiset over the finite axis type represents one point by its coordinate multiplicities. Submultiset inclusion means coordinatewise comparison.",
+      "dependencies": "The count uses finite sets, natural cardinality, a finite type of labels and the multiset order.",
+      "hypotheses": "Each additional point has total coordinate sum at least two. Smaller lower points are supplied by the standard origin and unit vectors.",
+      "nonvacuity": "Each additional point forces a chain down to coordinate sum two. The chain length bounds its sum by one more than the additional point count, making the counted family finite.",
+      "quantifiers": "Every natural axis count and additional point count enters the universally quantified row evaluations.",
+      "scope_and_credit": "The construction is Govindarajan’s Equation Two dot Nine and Proposition Two dot Six. Permuting axes can give distinct diagrams in this count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero row is the constant one. Positive rows vanish at zero axes, giving zero constant coefficient.",
+      "clause": "normalized-row-polynomial",
+      "conclusion": "The evaluation and degree conjuncts fix the normalized polynomial whose descending coefficients appear in Equation Three dot One.",
+      "definitions": "The even double factorial of twice the row index equals two to the power of the row index times its factorial.",
+      "dependencies": "The fixed TrureTuring row polynomial evaluation and degree declarations corroborate these same defining properties.",
+      "hypotheses": "Every prescribed value uses the actual labelled count. The polynomial degree is at most twice the row index.",
+      "nonvacuity": "Equation Two dot Eleven supplies the polynomial through the reduced support expansion. Equality at infinitely many rational points forces uniqueness.",
+      "quantifiers": "One rational polynomial is supplied for each natural row and its value is required at every natural axis count.",
+      "scope_and_credit": "Govindarajan gives the polynomial expansion as established background for his separately numbered conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The leading coefficient is one by the source’s maximal support count. The last coefficient of any positive row is its zero value at zero axes.",
+      "clause": "alpha-coefficients-and-zero-extension",
+      "conclusion": "The coefficients give the normalized expansion in descending powers, with all entries beyond the row assigned zero.",
+      "definitions": "Within each row, alpha is the coefficient at twice the row index minus the column index, as dictated by the descending powers.",
+      "dependencies": "Coefficient extraction uses the degree bound and the evaluated row polynomials. The leading value also uses the source’s maximal support term.",
+      "hypotheses": "The conditional checks the column bound before performing natural subtraction. The degree bound excludes exponents above twice the row index.",
+      "nonvacuity": "The entries belong to polynomials fixed by the counts, including both the leading coefficient and the row boundary values.",
+      "quantifiers": "The definition takes every natural row and column index, including columns past the row boundary.",
+      "scope_and_credit": "The extension and endpoint values are stated beside Govindarajan’s Equation Three dot One and specify the alpha triangle used in his decomposition conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Column zero has one term. A lower binomial index larger than the row makes the associated term zero, including in row zero.",
+      "clause": "universal-binomial-decomposition",
+      "conclusion": "The equality gives Equation Three dot Two with alpha on the left and a sum of beta entries times binomial coefficients on the right.",
+      "definitions": "The finite sum includes every index from zero through half the column index rounded down. Each lower binomial index is the column index minus that index.",
+      "dependencies": "Natural choose and the finite sum express the source formula. The inverse of Equation Three dot Four uses integer weights on rational alpha values, justifying rational beta entries.",
+      "hypotheses": "Alpha is fixed by the normalized labelled counts. The sum bound places each summation index within the column index, making natural subtraction exact.",
+      "nonvacuity": "The finite inverse determines supported beta entries from alpha. Those entries must still reconstruct all the count-defined alpha values.",
+      "quantifiers": "One existential rational array precedes universal natural row and column indices, so the same array must work everywhere.",
+      "scope_and_credit": "The universal decomposition is Govindarajan’s Conjecture Three dot Two. Meeussen’s separate question asks for a Hermite evaluation of the first column.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum in alpha column zero has just one term with binomial weight one, agreeing with the leading coefficient of every row.",
+      "clause": "beta-origin",
+      "conclusion": "This is the first array condition given in the sentence following Equation Three dot Two.",
+      "definitions": "The origin uses zero as both beta indices, and its value is the rational unit.",
+      "dependencies": "This condition uses ordinary function evaluation and equality in the rational coefficient type.",
+      "hypotheses": "The text explicitly prescribes the value and both index domains include zero.",
+      "nonvacuity": "The prescribed nonzero origin rules out the all-zero beta array and fixes the zeroth alpha column in the decomposition.",
+      "quantifiers": "The origin value is asserted for the same existential array as the universal decomposition.",
+      "scope_and_credit": "Govindarajan states the origin normalization directly beside Equation Three dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first instance is column index two with second index one. The even column of index zero has the specified origin value.",
+      "clause": "beta-positive-even-boundary",
+      "conclusion": "The array entry at that endpoint is zero, as required immediately after Equation Three dot Two.",
+      "definitions": "Doubling the second index gives the even column index and puts the second index at the endpoint of its allowed support.",
+      "dependencies": "The endpoint condition uses natural multiplication, strict comparison and rational equality.",
+      "hypotheses": "Strict positivity places the origin under its separate condition and makes the even column index positive.",
+      "nonvacuity": "The endpoint lies inside the sum. Its prescribed value restricts an otherwise included coefficient and agrees with the last alpha coefficient of a positive row.",
+      "quantifiers": "Every strictly positive natural second index has a prescribed value at the corresponding even endpoint.",
+      "scope_and_credit": "The positive even endpoint is stated by Govindarajan and illustrated by the computed part of Table Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At column zero every positive second index vanishes. An even endpoint itself is covered by its separate condition.",
+      "clause": "beta-support",
+      "conclusion": "All entries outside the support are zero, as specified in the paper before the binomial transform.",
+      "definitions": "Natural division by two takes the integer part of half the first index. A larger second index is outside the declared support.",
+      "dependencies": "The condition uses natural division and strict order. Its source is the sentence between Equations Three dot Two and Three dot Three.",
+      "hypotheses": "Strict inequality places the first excluded index immediately after the last included index in each even or odd column.",
+      "nonvacuity": "The condition fixes the unused entries of the total array. A witness on the support has exactly one extension by this rule.",
+      "quantifiers": "Both beta indices range over the natural numbers and the condition applies to every pair outside the support.",
+      "scope_and_credit": "Govindarajan’s support convention makes the decomposition equivalent to the binomial transform used in the preprint.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d7ab333c37423edcaa34bbc84ad6c2acb8aadf0297b5beac685015549806315f",
+  "repository": "lean4human/L4H-20261211-202306-0BC1-AlphaTriangleBinomialDecomposition",
+  "reviewer_operation": "site-review-x8du5sEk_Rd9JmBdMMVySkVKKCBU-YXhKZP0jlxUEMo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses account for the labelled Ferrers count in Proposition Two dot Six, the normalized polynomial and its zero-extended alpha coefficients in Equation Three dot One, and every condition on one beta array in Conjecture Three dot Two. The equality includes all natural rows and columns, the inclusive summation bound and the natural binomial convention. The remaining clauses check the origin value, the positive even endpoint and the support convention given before Equation Three dot Three. Alpha integrality and the Hermite evaluation of the first beta column are separately numbered source conjectures.",
+  "source_digest": "7c91c3dad838751a4283606618906a7c266e76c56d1f2a07bed30f00dc8e30a7",
+  "target_id": "proposition"
+}
