@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For nonnegative integers $m,r$, let $A_m(r)=a_{m+r+1,r}$ count finite coordinatewise lower ideals in $\\mathbb{N}^r$ that contain the origin and all $r$ unit vectors and have exactly $m$ additional points. The coordinate axes are labelled.",
+      "id": "labelled-ideal-count",
+      "lean_fragment": "  let idealCount (r m : ℕ) : ℕ :=\n    Nat.card {D : Finset (Multiset (Fin r)) //\n      D.card = m ∧\n        ∀ x ∈ D, 2 ≤ x.card ∧ ∀ y ≤ x, 2 ≤ y.card → y ∈ D}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $m$, let $g_m$ be the unique rational polynomial of degree at most $2m$ with the following values at every nonnegative integer $r$. Its coefficients define the alpha triangle.\n$$\ng_m(r)=2^m m!\\,A_m(r)=\\sum_{z=0}^{2m}\\alpha_{m,z}\\,r^{2m-z}.\n$$",
+      "id": "normalized-row-polynomial",
+      "lean_fragment": "  ∃ rows : ℕ → Polynomial ℚ,\n    let alpha (m z : ℕ) : ℚ :=\n      if z ≤ 2 * m then (rows m).coeff (2 * m - z) else 0\n    (∀ m r : ℕ, (rows m).eval (r : ℚ) =\n      (2 : ℚ) ^ m * (m.factorial : ℚ) * (idealCount r m : ℚ)) ∧\n    (∀ m : ℕ, (rows m).natDegree ≤ 2 * m) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\ng_m(r)=2^m m!\\,A_m(r)=\\sum_{z=0}^{2m}\\alpha_{m,z}\\,r^{2m-z}.\n$$\nSet $\\alpha_{m,z}=0$ when $z>2m$. The normalization gives $\\alpha_{m,0}=1$ for every $m$ and $\\alpha_{m,2m}=0$ for $m>0$.",
+      "id": "alpha-coefficients-and-zero-extension",
+      "lean_fragment": "    let alpha (m z : ℕ) : ℚ :=\n      if z ≤ 2 * m then (rows m).coeff (2 * m - z) else 0\n    (∀ m r : ℕ, (rows m).eval (r : ℚ) =\n      (2 : ℚ) ^ m * (m.factorial : ℚ) * (idealCount r m : ℚ)) ∧\n    (∀ m : ℕ, (rows m).natDegree ≤ 2 * m) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that there is an array of rational numbers $\\beta_{z,y}$, indexed by nonnegative integers $z,y$, such that for every pair of nonnegative integers $m,z$,\n$$\n\\alpha_{m,z}=\\sum_{y=0}^{\\lfloor z/2\\rfloor}\\binom{m}{z-y}\\beta_{z,y}.\n$$\nwhere $\\binom{m}{k}=0$ for $k>m$. The same array must satisfy",
+      "id": "universal-binomial-decomposition",
+      "lean_fragment": "    ∃ beta : ℕ → ℕ → ℚ,\n      beta 0 0 = 1 ∧\n      (∀ y : ℕ, 0 < y → beta (2 * y) y = 0) ∧\n      (∀ z y : ℕ, z / 2 < y → beta z y = 0) ∧\n      ∀ m z : ℕ,\n        alpha m z =\n          Finset.sum (Finset.range (z / 2 + 1))\n            (fun y => (m.choose (z - y) : ℚ) * beta z y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\beta_{0,0}=1,\\qquad",
+      "id": "beta-origin",
+      "lean_fragment": "      beta 0 0 = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\beta_{2y,y}=0\\ \\text{for }y>0,\\qquad",
+      "id": "beta-positive-even-boundary",
+      "lean_fragment": "      (∀ y : ℕ, 0 < y → beta (2 * y) y = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\beta_{z,y}=0\\ \\text{for }y>\\lfloor z/2\\rfloor.",
+      "id": "beta-support",
+      "lean_fragment": "      (∀ z y : ℕ, z / 2 < y → beta z y = 0) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-587f451e764bd46bf2d56d0820533d42a3379e8c",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies labelled diagrams by their additional points, determines the normalized rational row polynomials by their evaluations, and expresses the decomposition and its three array conditions for one rational array.",
+      "credit": "Suresh Govindarajan stated the full decomposition conjecture in the March 2012 preprint. He attributes the separate first beta column identity to Wouter Meeussen. The cited TrureTuring row polynomial results establish the counting and degree facts used to define the alpha triangle.",
+      "motivation": "The conjecture asks which binomial basis coefficients are needed to recover each column of the coefficient triangle for normalized counts of Ferrers diagrams. The preprint used the proposed reduction to compute and cross-check rows of its counting triangles.",
+      "statement": "Show that there is an array of rational numbers $\\beta_{z,y}$, indexed by nonnegative integers $z,y$, such that for every pair of nonnegative integers $m,z$,\n$$\n\\alpha_{m,z}=\\sum_{y=0}^{\\lfloor z/2\\rfloor}\\binom{m}{z-y}\\beta_{z,y}.\n$$\nwhere $\\binom{m}{k}=0$ for $k>m$. The same array must satisfy\n$$\n\\beta_{0,0}=1,\\qquad\n\\beta_{2y,y}=0\\ \\text{for }y>0,\\qquad\n\\beta_{z,y}=0\\ \\text{for }y>\\lfloor z/2\\rfloor.\n$$",
+      "title": "Govindarajan’s binomial decomposition conjecture for the alpha triangle"
+    },
+    "zh": {
+      "contribution": "形式化陈述用额外格点定义有标号的 Ferrers 图，以全部非负整数点的取值确定归一化有理行多项式，并用同一个有理数阵列表达全列分解及三项阵列条件。",
+      "credit": "Suresh Govindarajan 在二〇一二年三月预印本中提出全三角分解猜想。他将单独的贝塔首列恒等式归于 Wouter Meeussen。所引 TrureTuring 行多项式结果证明了定义阿尔法三角形所用的计数和次数结论。",
+      "motivation": "这个猜想询问 Ferrers 图归一化计数的系数三角形中，每一列需要哪些二项基系数才能恢复。预印本利用拟议的分解计算并交叉核对计数三角形的若干行。",
+      "statement": "证明存在一个以非负整数 $z,y$ 为指标的有理数阵列 $\\beta_{z,y}$，使得对每一对非负整数 $m,z$ 都有\n$$\n\\alpha_{m,z}=\\sum_{y=0}^{\\lfloor z/2\\rfloor}\\binom{m}{z-y}\\beta_{z,y}.\n$$\n其中当 $k>m$ 时取 $\\binom{m}{k}=0$。该阵列还须满足\n$$\n\\beta_{0,0}=1,\\qquad\n\\beta_{2y,y}=0\\quad(y>0),\\qquad\n\\beta_{z,y}=0\\quad(y>\\lfloor z/2\\rfloor).\n$$",
+      "title": "Govindarajan 关于阿尔法三角形二项分解的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-202306-0BC1-AlphaTriangleBinomialDecomposition",
+  "review_scope": {
+    "boundary_cases": "The empty extension counts once in every dimension, and positive numbers of additional points are impossible at dimension zero. Alpha entries beyond the row are zero. The beta origin is one, positive even endpoints vanish, and an oversized lower binomial index gives zero.",
+    "correspondence": {
+      "conclusion": "One rational beta array represents every alpha entry by the finite binomial sum, equals one at the origin, vanishes at positive even endpoints, and vanishes off the support.",
+      "correspondence": "Submultiset order expresses coordinatewise inclusion after removal of the origin and unit vectors. Polynomial evaluation and coefficient extraction recover the source rows. Natural division by two gives the floor bound, and natural choose gives the required vanishing convention.",
+      "definitions": "Proposition Two dot Six counts labelled Ferrers diagrams extending the standard diagram. A multiset records the multiplicity on each axis of an additional point. Equation Three dot One extracts descending coefficients of the normalized rational row polynomial and extends by zero.",
+      "hypotheses": "The row index, number of axes and coefficient indices are natural numbers. The labelled count fixes the polynomial evaluations and the degree bound determines the coefficient range.",
+      "reviewer": "site-review-x8du5sEk_Rd9JmBdMMVySkVKKCBU-YXhKZP0jlxUEMo",
+      "scope": "Govindarajan’s statement concerns the entire decomposition. Alpha integrality is Conjecture Three dot One. The subsequent first beta column identity with Hermite values is Conjecture Three dot Three, attributed to Wouter Meeussen.",
+      "source_statement": "Govindarajan’s March 2012 preprint asks for the full alpha matrix decomposition in Conjecture Three dot Two and Equation Three dot Two. The text immediately after the equation gives the beta boundary values and support convention."
+    },
+    "dependencies": "The target imports Mathlib for multiset order, finite cardinality, rational polynomials and natural binomial coefficients. The source definitions come from Equation Two dot Nine, Proposition Two dot Six and Equation Three dot One.",
+    "domains": "The indices and diagram cardinalities are natural numbers. Axes are distinguished by a finite index type. Polynomial evaluation, alpha coefficients and beta entries use the rational numbers.",
+    "nonvacuity": "The source’s reduced support expansion gives the row polynomials. All natural evaluations determine them uniquely over the rationals. The conjecture requires the same beta array to fit every resulting column.",
+    "preparer": "site-publication-587f451e764bd46bf2d56d0820533d42a3379e8c",
+    "reviewer": "site-review-x8du5sEk_Rd9JmBdMMVySkVKKCBU-YXhKZP0jlxUEMo",
+    "source_sha256": "7c91c3dad838751a4283606618906a7c266e76c56d1f2a07bed30f00dc8e30a7",
+    "target_digest": "100da77c6b2c3ffa61b2d2d784627798d70f725bc6c65b463cc3a2a178bd11ea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Suresh Govindarajan"
+    ],
+    "locator": "Section Three, subsection One, Conjecture Three dot Two and Equation Three dot Two, printed page seventeen, PDF page eighteen.",
+    "path": "README.md",
+    "prior_credit": "Suresh Govindarajan proposed the full decomposition in the March 2012 preprint. He credits Wouter Meeussen with the separate first-column identity in the following conjecture. TrureTuring formalized that identity and the counting formulas for the normalized row polynomials.",
+    "revision": "587f451e764bd46bf2d56d0820533d42a3379e8c",
+    "sha256": "7c91c3dad838751a4283606618906a7c266e76c56d1f2a07bed30f00dc8e30a7"
+  },
+  "source_digest": "7c91c3dad838751a4283606618906a7c266e76c56d1f2a07bed30f00dc8e30a7",
+  "sources": {
+    "README.md": {
+      "sha256": "7c91c3dad838751a4283606618906a7c266e76c56d1f2a07bed30f00dc8e30a7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let idealCount (r m : ℕ) : ℕ :=\n    Nat.card {D : Finset (Multiset (Fin r)) //\n      D.card = m ∧\n        ∀ x ∈ D, 2 ≤ x.card ∧ ∀ y ≤ x, 2 ≤ y.card → y ∈ D}\n  ∃ rows : ℕ → Polynomial ℚ,\n    let alpha (m z : ℕ) : ℚ :=\n      if z ≤ 2 * m then (rows m).coeff (2 * m - z) else 0\n    (∀ m r : ℕ, (rows m).eval (r : ℚ) =\n      (2 : ℚ) ^ m * (m.factorial : ℚ) * (idealCount r m : ℚ)) ∧\n    (∀ m : ℕ, (rows m).natDegree ≤ 2 * m) ∧\n    ∃ beta : ℕ → ℕ → ℚ,\n      beta 0 0 = 1 ∧\n      (∀ y : ℕ, 0 < y → beta (2 * y) y = 0) ∧\n      (∀ z y : ℕ, z / 2 < y → beta z y = 0) ∧\n      ∀ m z : ℕ,\n        alpha m z =\n          Finset.sum (Finset.range (z / 2 + 1))\n            (fun y => (m.choose (z - y) : ℚ) * beta z y)\n",
+    "state": "preparing",
+    "target_digest": "100da77c6b2c3ffa61b2d2d784627798d70f725bc6c65b463cc3a2a178bd11ea"
+  },
+  "target_id": "proposition"
+}

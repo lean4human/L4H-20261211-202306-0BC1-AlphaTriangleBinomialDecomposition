@@ -24,6 +24,30 @@
           "value": "该猜想确定 Ferrers 图归一化计数的系数三角形逐列作二项基展开时，哪些系数可能非零。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty extension counts once in every dimension, and positive numbers of additional points are impossible at dimension zero. Alpha entries beyond the row are zero. The beta origin is one, positive even endpoints vanish, and an oversized lower binomial index gives zero.",
+        "correspondence": {
+          "conclusion": "One rational beta array represents every alpha entry by the finite binomial sum, equals one at the origin, vanishes at positive even endpoints, and vanishes off the support.",
+          "correspondence": "Submultiset order expresses coordinatewise inclusion after removal of the origin and unit vectors. Polynomial evaluation and coefficient extraction recover the source rows. Natural division by two gives the floor bound, and natural choose gives the required vanishing convention.",
+          "definitions": "Proposition Two dot Six counts labelled Ferrers diagrams extending the standard diagram. A multiset records the multiplicity on each axis of an additional point. Equation Three dot One extracts descending coefficients of the normalized rational row polynomial and extends by zero.",
+          "hypotheses": "The row index, number of axes and coefficient indices are natural numbers. The labelled count fixes the polynomial evaluations and the degree bound determines the coefficient range.",
+          "reviewer": "site-review-x8du5sEk_Rd9JmBdMMVySkVKKCBU-YXhKZP0jlxUEMo",
+          "scope": "Govindarajan’s statement concerns the entire decomposition. Alpha integrality is Conjecture Three dot One. The subsequent first beta column identity with Hermite values is Conjecture Three dot Three, attributed to Wouter Meeussen.",
+          "source_statement": "Govindarajan’s March 2012 preprint asks for the full alpha matrix decomposition in Conjecture Three dot Two and Equation Three dot Two. The text immediately after the equation gives the beta boundary values and support convention."
+        },
+        "dependencies": "The target imports Mathlib for multiset order, finite cardinality, rational polynomials and natural binomial coefficients. The source definitions come from Equation Two dot Nine, Proposition Two dot Six and Equation Three dot One.",
+        "domains": "The indices and diagram cardinalities are natural numbers. Axes are distinguished by a finite index type. Polynomial evaluation, alpha coefficients and beta entries use the rational numbers.",
+        "evidence": {
+          "audit_sha256": "29f967af80193e3a1e07e3aad94efb4df1f2fdfa1109fc7103c2b2d44a72cc85",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d7ab333c37423edcaa34bbc84ad6c2acb8aadf0297b5beac685015549806315f"
+        },
+        "nonvacuity": "The source’s reduced support expansion gives the row polynomials. All natural evaluations determine them uniquely over the rationals. The conjecture requires the same beta array to fit every resulting column.",
+        "preparer": "site-publication-587f451e764bd46bf2d56d0820533d42a3379e8c",
+        "reviewer": "site-review-x8du5sEk_Rd9JmBdMMVySkVKKCBU-YXhKZP0jlxUEMo",
+        "source_sha256": "7c91c3dad838751a4283606618906a7c266e76c56d1f2a07bed30f00dc8e30a7",
+        "target_digest": "100da77c6b2c3ffa61b2d2d784627798d70f725bc6c65b463cc3a2a178bd11ea"
+      },
       "source": {
         "authors": [
           "Suresh Govindarajan"
@@ -34,7 +58,7 @@
         "revision": "587f451e764bd46bf2d56d0820533d42a3379e8c",
         "sha256": "7c91c3dad838751a4283606618906a7c266e76c56d1f2a07bed30f00dc8e30a7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "100da77c6b2c3ffa61b2d2d784627798d70f725bc6c65b463cc3a2a178bd11ea"
     }
   }
